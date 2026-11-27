@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * AarogyaMitra AI - Design Tokens
+ * Palette: deep forest green primary, turmeric accent,
+ * pale green-white background. Dark mode supported.
+ */
+
+@layer base {
+  :root {
+    /* Pale green-white background */
+    --background: 96 30% 97%;
+    --foreground: 150 25% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 150 25% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 25% 12%;
+
+    /* Deep forest green */
+    --primary: 150 55% 22%;
+    --primary-foreground: 90 25% 95%;
+
+    /* Soft sage green */
+    --secondary: 120 20% 90%;
+    --secondary-foreground: 150 25% 18%;
+
+    --muted: 120 15% 93%;
+    --muted-foreground: 150 12% 42%;
+
+    /* Turmeric accent */
+    --accent: 43 90% 56%;
+    --accent-foreground: 30 80% 20%;
+
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Status colors - shown by words AND colour */
+    --success: 142 50% 35%;
+    --success-foreground: 0 0% 98%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 30 80% 15%;
+
+    --border: 120 18% 86%;
+    --input: 120 18% 84%;
+    --ring: 150 55% 28%;
+
+    --chart-1: 150 55% 30%;
+    --chart-2: 43 90% 56%;
+    --chart-3: 142 45% 50%;
+    --chart-4: 30 75% 55%;
+    --chart-5: 180 40% 45%;
+
+    --radius: 0.625rem;
+  }
+
+  .dark {
+    /* Dark mode: deep charcoal-green background */
+    --background: 155 30% 7%;
+    --foreground: 96 20% 92%;
+
+    --card: 155 28% 10%;
+    --card-foreground: 96 20% 92%;
+
+    --popover: 155 28% 10%;
+    --popover-foreground: 96 20% 92%;
+
+    /* Brighter forest green for dark mode */
+    --primary: 145 45% 42%;
+    --primary-foreground: 150 30% 8%;
+
+    --secondary: 150 18% 18%;
+    --secondary-foreground: 96 20% 88%;
+
+    --muted: 150 16% 16%;
+    --muted-foreground: 100 12% 62%;
+
+    /* Turmeric stays warm in dark mode */
+    --accent: 43 88% 58%;
+    --accent-foreground: 30 80% 12%;
+
+    --destructive: 0 60% 52%;
+    --destructive-foreground: 0 0% 98%;
+
+    --success: 142 45% 50%;
+    --success-foreground: 150 30% 8%;
+    --warning: 38 88% 56%;
+    --warning-foreground: 30 80% 10%;
+
+    --border: 150 16% 22%;
+    --input: 150 16% 24%;
+    --ring: 145 45% 48%;
+
+    --chart-1: 145 45% 50%;
+    --chart-2: 43 88% 58%;
+    --chart-3: 142 40% 55%;
+    --chart-4: 30 70% 58%;
+    --chart-5: 180 40% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+    line-height: 1.2;
+  }
+}
+
+/* Keyboard focus ring for accessibility */
+@layer utilities {
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+  /* Subtle textured background pattern */
+  .bg-pattern {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      hsl(var(--foreground) / 0.04) 1px,
+      transparent 0
+    );
+    background-size: 24px 24px;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.4);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.6);
+}
+
+/* Print styles - show full week for diet plan */
+@media print {
+  .no-print { display: none !important; }
+  .print-break { page-break-after: always; }
+  body { background: white !important; color: black !important; }
+}
